@@ -13,7 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@components/ui/select";
-import { DEPARTMENTS_OPTIONS } from "@constants";
+import { DEPARTMENT_OPTIONS, DEPARTMENTS } from "@constants";
 import { useTable } from "@refinedev/react-table";
 import { ColumnDef } from "@tanstack/react-table";
 import { SubjectTypes } from "@types";
@@ -35,7 +35,7 @@ const Subject = () => {
 
         { id: "name", accessorKey: "name", size: 200, header: () => <p className="column-title"> Name </p>, cell: ({ getValue }) => ( <span className="text-foreground"> {getValue<string>()} </span>), filterFn: 'includesString'},
 
-        { id: "department", accessorKey: "department", size: 150, header: () => <p className="column-title"> Department </p>, cell: ({ getValue }) => ( <Badge variant={"secondary"} className="text-foreground"> {getValue<string>()} </Badge>),},
+        { id: "department", accessorKey: "department.name", size: 150, header: () => <p className="column-title"> Department </p>, cell: ({ getValue }) => ( <Badge variant={"secondary"} className="text-foreground"> {getValue<string>()} </Badge>),},
 
         { id: "description", accessorKey: "description", size: 300, header: () => <p className="column-title"> Description </p>, cell: ({ getValue }) => ( <span className="truncate line-clamp-2"> {getValue<string>()} </span>),},
 
@@ -77,7 +77,7 @@ const Subject = () => {
 
               <SelectContent>
                 <SelectItem value="all">All departments</SelectItem>
-                   {DEPARTMENTS_OPTIONS.map((dep) => ( <SelectItem value={dep.value} key={dep.value}> {dep.label} </SelectItem> ))}
+                   {DEPARTMENT_OPTIONS.map((dep) => ( <SelectItem value={dep.value} key={dep.value}> {dep.label} </SelectItem> ))}
               </SelectContent>
             </Select>
 
