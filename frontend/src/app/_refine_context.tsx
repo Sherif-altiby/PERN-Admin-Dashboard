@@ -11,7 +11,7 @@ import { Toaster } from "@/components/refine-ui/notification/toaster";
 import { useNotificationProvider } from "@/components/refine-ui/notification/use-notification-provider";
 import { ThemeProvider } from "@/components/refine-ui/theme/theme-provider";
 import { dataProvider } from "@providers/data-provider";
-import { BookOpen, Home } from "lucide-react";
+import { BookOpen, GraduationCap, Home } from "lucide-react";
 import { Layout } from "@components/refine-ui/layout/layout";
 
 type RefineContextProps = {
@@ -35,6 +35,7 @@ export const RefineContext = ({ children }: RefineContextProps) => {
           resources={[
             { name: "dashboard", list: '/', meta: {label: "Home ", icon: <Home />} },
             { name: "subjects", list: '/subjects', create: "/subjects/create" ,meta: {label: "Subjects ", icon: <BookOpen />} },
+            { name: "classes", list: '/classes', create: "/classes/create" ,meta: {label: "Classes ", icon: <GraduationCap />} },
           ]}
         >
           <Layout> {children} </Layout>

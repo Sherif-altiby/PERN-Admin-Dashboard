@@ -21,6 +21,7 @@ export default async function RootLayout({
         <Suspense>
           <RefineContext>{children}</RefineContext>
         </Suspense>
+        <script src="https://upload-widget.cloudinary.com/latest/global/all.js" type="text/javascript"></script>  
       </body>
     </html>
   );

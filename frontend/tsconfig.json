@@ -37,7 +37,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts"
-  ],
+, "src/app/classes/create"  ],
   "exclude": [
     "node_modules"
   ]
